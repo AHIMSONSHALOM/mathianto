@@ -84,7 +84,6 @@ function Portfolio() {
           <nav className="glass rounded-2xl px-5 py-3 flex items-center justify-between shadow-card">
             <a href="#home" className="font-display font-bold text-lg">
               <span className="text-gradient">Antony</span>
-              <span className="text-foreground">.dev</span>
             </a>
             <ul className="hidden md:flex items-center gap-7 text-sm font-medium">
               {["About", "Skills", "Projects", "Achievements", "Contact"].map((l) => (
