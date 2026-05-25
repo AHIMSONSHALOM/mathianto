@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site-layout";
 import { PdfModal } from "@/components/pdf-viewer";
+import articlesHero from "@/assets/articles-hero.jpg";
 
 export const Route = createFileRoute("/articles")({
   component: Articles,
