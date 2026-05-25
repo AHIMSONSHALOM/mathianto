@@ -55,24 +55,6 @@ function Articles() {
       title="Things I've written"
       subtitle="Read each article inline — no downloads required."
     >
-      <div className="relative mb-10 rounded-3xl overflow-hidden glass shadow-elegant animate-fade-up">
-        <img
-          src={articlesHero}
-          alt="Open book with floating pages"
-          width={1600}
-          height={900}
-          className="w-full h-48 sm:h-64 object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
-        <div className="absolute bottom-4 left-5 right-5 sm:bottom-6 sm:left-7">
-          <p className="text-xs tracking-[0.25em] uppercase text-primary font-semibold mb-1">
-            Reading room
-          </p>
-          <h2 className="font-display text-xl sm:text-2xl font-bold">
-            Ideas, research & writeups
-          </h2>
-        </div>
-      </div>
 
       <div className="mb-8 max-w-md">
         <input
