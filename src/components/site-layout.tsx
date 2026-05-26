@@ -113,14 +113,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 pt-24">{children}</main>
 
-      <footer className="border-t border-border mt-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Antony Mathivanan R. All rights reserved.</p>
-          <p>
-            Crafted with <span className="text-primary">♥</span> using React & Tailwind.
-          </p>
-        </div>
-      </footer>
 
       {/* Back to top */}
       <button
