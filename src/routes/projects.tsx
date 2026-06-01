@@ -23,6 +23,7 @@ const PROJECTS = [
     tag: "Full Stack",
     icon: "🧾",
     href: "https://github.com/haripaul28122004/Invoice-Generator-System-.git",
+    demo: "https://invoice-generator-system-bray.onrender.com",
   },
 ];
 
