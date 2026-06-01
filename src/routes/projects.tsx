@@ -23,6 +23,7 @@ const PROJECTS = [
     tag: "Full Stack",
     icon: "🧾",
     href: "https://github.com/haripaul28122004/Invoice-Generator-System-.git",
+    demo: "https://invoice-generator-system-bray.onrender.com",
   },
 ];
 
@@ -54,14 +55,24 @@ function Projects() {
             <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
               {p.desc}
             </p>
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gradient-primary text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold shadow-elegant hover:shadow-glow transition-all w-fit"
-            >
-              View on GitHub →
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={p.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gradient-primary text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold shadow-elegant hover:shadow-glow transition-all w-fit"
+              >
+                Live Demo →
+              </a>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-accent transition-all w-fit"
+              >
+                GitHub
+              </a>
+            </div>
           </article>
         ))}
       </div>
