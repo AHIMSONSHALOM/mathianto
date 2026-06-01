@@ -7,6 +7,7 @@ const NAV = [
   { to: "/skills", label: "Skills" },
   { to: "/resume", label: "Resume" },
   { to: "/articles", label: "Articles" },
+  { to: "/projects", label: "Projects" },
   { to: "/certificates", label: "Certificates" },
   { to: "/contact", label: "Contact" },
 ] as const;

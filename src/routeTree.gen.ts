@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CertificatesRouteImport } from './routes/certificates'
 import { Route as ArticlesRouteImport } from './routes/articles'
@@ -25,6 +26,11 @@ const SkillsRoute = SkillsRouteImport.update({
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/articles': typeof ArticlesRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/articles': typeof ArticlesRoute
   '/certificates': typeof CertificatesRoute
   '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/skills': typeof SkillsRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/certificates'
     | '/contact'
+    | '/projects'
     | '/resume'
     | '/skills'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/certificates'
     | '/contact'
+    | '/projects'
     | '/resume'
     | '/skills'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/certificates'
     | '/contact'
+    | '/projects'
     | '/resume'
     | '/skills'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ArticlesRoute: typeof ArticlesRoute
   CertificatesRoute: typeof CertificatesRoute
   ContactRoute: typeof ContactRoute
+  ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
   SkillsRoute: typeof SkillsRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/resume'
       fullPath: '/resume'
       preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesRoute: ArticlesRoute,
   CertificatesRoute: CertificatesRoute,
   ContactRoute: ContactRoute,
+  ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,
   SkillsRoute: SkillsRoute,
 }
