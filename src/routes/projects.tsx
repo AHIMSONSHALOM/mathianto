@@ -73,14 +73,16 @@ function Projects() {
               >
                 Live Demo →
               </a>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-accent transition-all w-fit"
-              >
-                GitHub
-              </a>
+              {p.href && (
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-accent transition-all w-fit"
+                >
+                  GitHub
+                </a>
+              )}
             </div>
           </article>
         ))}
