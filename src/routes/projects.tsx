@@ -25,6 +25,15 @@ const PROJECTS = [
     href: "https://github.com/haripaul28122004/Invoice-Generator-System-.git",
     demo: "https://invoice-generator-system-bray.onrender.com",
   },
+  {
+    id: "multi-disease-prediction",
+    title: "Multiple Disease Prediction",
+    desc: "A machine learning-based system that predicts the likelihood of multiple diseases from patient symptoms and clinical data.",
+    tag: "Machine Learning",
+    icon: "🩺",
+    href: "",
+    demo: "https://multi-disease-prediction-project.onrender.com",
+  },
 ];
 
 function Projects() {
