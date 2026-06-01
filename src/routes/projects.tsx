@@ -25,6 +25,15 @@ const PROJECTS = [
     href: "https://github.com/haripaul28122004/Invoice-Generator-System-.git",
     demo: "https://invoice-generator-system-bray.onrender.com",
   },
+  {
+    id: "multi-disease-prediction",
+    title: "Multiple Disease Prediction",
+    desc: "A machine learning-based system that predicts the likelihood of multiple diseases from patient symptoms and clinical data.",
+    tag: "Machine Learning",
+    icon: "🩺",
+    href: "",
+    demo: "https://multi-disease-prediction-project.onrender.com",
+  },
 ];
 
 function Projects() {
@@ -64,14 +73,16 @@ function Projects() {
               >
                 Live Demo →
               </a>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-accent transition-all w-fit"
-              >
-                GitHub
-              </a>
+              {p.href && (
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-accent transition-all w-fit"
+                >
+                  GitHub
+                </a>
+              )}
             </div>
           </article>
         ))}
