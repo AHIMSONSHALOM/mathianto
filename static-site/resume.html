@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume — Antony Mathivanan R</title>
+  <meta name="description" content="Resume of Antony Mathivanan R — MCA student, Python & SQL developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head animate-fade-up">
+          <p class="eyebrow">Resume</p>
+          <h1>A snapshot of my journey</h1>
+          <p class="section-sub">A clean, readable summary — no clunky PDF viewer. Download the full PDF anytime.</p>
+        </div>
+
+        <div class="flex wrap gap-3" style="margin-bottom:2.5rem;">
+          <a href="assets/resume/resume.pdf" download class="btn-primary">⬇ Download PDF</a>
+          <a href="assets/resume/resume.pdf" target="_blank" rel="noreferrer" class="btn-ghost glass">↗ Open in new tab</a>
+        </div>
+
+        <div class="glass animate-fade-up" style="border-radius:1.5rem;padding:2.5rem;box-shadow:var(--shadow-elegant);position:relative;overflow:hidden;margin-bottom:2rem;">
+          <div class="blur-blob gradient-primary" style="top:-5rem;right:-5rem;width:18rem;height:18rem;opacity:.2;"></div>
+          <div style="position:relative;">
+            <h2 class="font-display" style="font-size:clamp(1.875rem,4vw,2.25rem);font-weight:700;"><span class="text-gradient">Antony Mathivanan R</span></h2>
+            <p class="mt-2 text-muted" style="font-weight:500;">MCA Student · Python Developer · SQL Developer</p>
+            <div class="mt-4 flex wrap text-muted" style="gap:.25rem 1.25rem;font-size:.875rem;">
+              <span>📍 Tamil Nadu, India</span>
+              <span>✉ antonymathivanan@example.com</span>
+              <span>in/ linkedin.com/in/antony-mathivanan</span>
+            </div>
+            <p class="mt-6" style="line-height:1.7;max-width:48rem;color:var(--foreground);opacity:.8;">
+              Curious developer focused on building practical AI, data, and automation tools. I enjoy turning messy problems into clean, reliable software — from disease-prediction models to currency-recognition systems for the visually impaired.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid cols-3" style="grid-template-columns:1fr;">
+          <div class="stack" style="grid-column:span 1;" id="left-col">
+            <div class="glass card hoverable animate-fade-up">
+              <h3 class="font-display flex items-center gap-2" style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;"><span style="width:.375rem;height:1.25rem;border-radius:9999px;" class="gradient-primary"></span>Experience</h3>
+              <div class="stack" style="gap:1.5rem;" id="exp"></div>
+            </div>
+            <div class="glass card hoverable animate-fade-up">
+              <h3 class="font-display flex items-center gap-2" style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;"><span style="width:.375rem;height:1.25rem;border-radius:9999px;" class="gradient-primary"></span>Education</h3>
+              <div class="stack" style="gap:1.25rem;" id="edu"></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="glass card hoverable animate-fade-up">
+              <h3 class="font-display flex items-center gap-2" style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;"><span style="width:.375rem;height:1.25rem;border-radius:9999px;" class="gradient-primary"></span>Skills</h3>
+              <div class="stack" id="skillgroups"></div>
+            </div>
+            <div class="glass card hoverable animate-fade-up">
+              <h3 class="font-display flex items-center gap-2" style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;"><span style="width:.375rem;height:1.25rem;border-radius:9999px;" class="gradient-primary"></span>Achievements</h3>
+              <ul class="stack" style="gap:.75rem;list-style:none;" id="ach"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    document.querySelector(".cols-3").style.gridTemplateColumns =
+      window.matchMedia("(min-width:1024px)").matches ? "2fr 1fr" : "1fr";
+
+    const EXPERIENCE = [
+      { title: "AI/ML Project Developer", org: "Academic & Personal", period: "2024 — Present", points: ["Built a Multiple Disease Prediction System using ML classifiers and Streamlit.","Designed a Third-Eye Indian Currency recognition tool for the visually impaired.","Developed an Invoice Generation System with SQL-backed reporting."] },
+      { title: "Python & SQL Developer", org: "Self-Directed", period: "2023 — Present", points: ["Automation scripts for data cleanup, scraping, and reporting workflows.","Designed normalized SQL schemas and tuned analytical queries."] },
+    ];
+    const EDUCATION = [
+      { school: "Master of Computer Applications (MCA)", place: "St. Joseph's College", period: "2024 — 2026", detail: "Specializing in AI, data systems, and full-stack development." },
+      { school: "B.Sc. Computer Science", place: "Undergraduate", period: "2021 — 2024", detail: "Foundations in programming, databases, and software engineering." },
+    ];
+    const SKILLS = [
+      { group: "Languages", items: ["Python","SQL","JavaScript","Java"] },
+      { group: "AI / ML", items: ["scikit-learn","Pandas","NumPy","Streamlit"] },
+      { group: "Databases", items: ["MySQL","PostgreSQL","SQLite"] },
+      { group: "Tools", items: ["Git","VS Code","Figma","Postman"] },
+    ];
+    const ACHIEVEMENTS = ["District-Level Powerlifting Champion","School-Level Football Championship Winner","NPTEL Certified — Soft Skills","Pitchfest 2026 — Third Eye for Indian Currency"];
+
+    document.getElementById("exp").innerHTML = EXPERIENCE.map((e) => `
+      <div style="position:relative;padding-left:1.25rem;border-left:2px solid oklch(0.55 0.20 255 / .3);">
+        <div class="gradient-primary" style="position:absolute;left:-7px;top:.4rem;width:.75rem;height:.75rem;border-radius:9999px;"></div>
+        <div class="flex wrap items-center justify-between gap-2"><h4 style="font-weight:600;">${e.title}</h4><span class="text-muted" style="font-size:.75rem;">${e.period}</span></div>
+        <p class="text-primary" style="font-size:.875rem;font-weight:500;margin-bottom:.5rem;">${e.org}</p>
+        <ul class="text-muted" style="font-size:.875rem;padding-left:1.1rem;line-height:1.6;">${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      </div>`).join("");
+    document.getElementById("edu").innerHTML = EDUCATION.map((ed) => `
+      <div class="flex wrap items-center justify-between gap-3">
+        <div><h4 style="font-weight:600;">${ed.school}</h4><p class="text-primary" style="font-size:.875rem;">${ed.place}</p><p class="text-muted mt-2" style="font-size:.875rem;">${ed.detail}</p></div>
+        <span class="text-muted" style="font-size:.75rem;">${ed.period}</span>
+      </div>`).join("");
+    document.getElementById("skillgroups").innerHTML = SKILLS.map((s) => `
+      <div><p class="text-muted mb-3" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;">${s.group}</p>
+      <div class="flex wrap gap-2">${s.items.map((i) => `<span class="glass" style="font-size:.75rem;font-weight:500;padding:.25rem .75rem;border-radius:9999px;">${i}</span>`).join("")}</div></div>`).join("");
+    document.getElementById("ach").innerHTML = ACHIEVEMENTS.map((a) => `
+      <li class="flex gap-3" style="font-size:.875rem;align-items:flex-start;"><span class="gradient-primary" style="margin-top:.4rem;width:.5rem;height:.5rem;border-radius:9999px;flex-shrink:0;"></span><span>${a}</span></li>`).join("");
+  </script>
+</body>
+</html>
