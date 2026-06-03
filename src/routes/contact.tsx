@@ -75,13 +75,19 @@ function Contact() {
           </div>
           <button
             type="submit"
-            className="gradient-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-elegant hover:shadow-glow hover:-translate-y-0.5 transition-all"
+            disabled={status === "sending"}
+            className="gradient-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-elegant hover:shadow-glow hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Send message →
+            {status === "sending" ? "Sending…" : "Send message →"}
           </button>
-          {sent && (
+          {status === "sent" && (
             <p className="text-sm text-primary font-medium">
-              Opening your email app… thanks for reaching out!
+              Thanks for reaching out! Your message has been sent.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-sm text-destructive font-medium">
+              Something went wrong. Please try again or email directly.
             </p>
           )}
         </form>
