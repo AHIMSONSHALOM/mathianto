@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Section } from "@/components/site-layout";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -18,17 +19,24 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const body = encodeURIComponent(
-      `Hi Antony,\n\n${form.message}\n\n— ${form.name} (${form.email})`,
-    );
-    window.location.href = `mailto:antonymathivanan@gmail.com?subject=Portfolio%20contact%20from%20${encodeURIComponent(
-      form.name,
-    )}&body=${body}`;
-    setSent(true);
+    setStatus("sending");
+    const { error } = await supabase.from("contact_messages").insert({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+    });
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    setForm({ name: "", email: "", message: "" });
+    setStatus("sent");
   };
 
   return (
