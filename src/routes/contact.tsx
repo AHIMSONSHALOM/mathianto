@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Section } from "@/components/site-layout";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -18,17 +19,24 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const body = encodeURIComponent(
-      `Hi Antony,\n\n${form.message}\n\n— ${form.name} (${form.email})`,
-    );
-    window.location.href = `mailto:antonymathivanan@gmail.com?subject=Portfolio%20contact%20from%20${encodeURIComponent(
-      form.name,
-    )}&body=${body}`;
-    setSent(true);
+    setStatus("sending");
+    const { error } = await supabase.from("contact_messages").insert({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+    });
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    setForm({ name: "", email: "", message: "" });
+    setStatus("sent");
   };
 
   return (
@@ -67,13 +75,19 @@ function Contact() {
           </div>
           <button
             type="submit"
-            className="gradient-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-elegant hover:shadow-glow hover:-translate-y-0.5 transition-all"
+            disabled={status === "sending"}
+            className="gradient-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-elegant hover:shadow-glow hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Send message →
+            {status === "sending" ? "Sending…" : "Send message →"}
           </button>
-          {sent && (
+          {status === "sent" && (
             <p className="text-sm text-primary font-medium">
-              Opening your email app… thanks for reaching out!
+              Thanks for reaching out! Your message has been sent.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-sm text-destructive font-medium">
+              Something went wrong. Please try again or email directly.
             </p>
           )}
         </form>
